@@ -244,13 +244,9 @@ class PosePath3D(object):
             del self._orientations_quat_wxyz
         self._projected = True
 
-    def align(
-        self,
-        traj_ref: "PosePath3D",
-        correct_scale: bool = False,
-        correct_only_scale: bool = False,
-        n: int = -1,
-    ) -> geometry.UmeyamaResult:
+    def align(self, traj_ref: 'PosePath3D', correct_scale: bool = False,
+              correct_only_scale: bool = False,
+              n: int = -1, yaw_only: bool = False) -> geometry.UmeyamaResult:
         """
         align to a reference trajectory using Umeyama alignment
         :param traj_ref: reference trajectory
@@ -263,20 +259,20 @@ class PosePath3D(object):
         if correct_only_scale:
             logger.debug("Correcting scale...")
         else:
-            logger.debug(
-                "Aligning using Umeyama's method..."
-                + (" (with scale correction)" if with_scale else "")
-            )
+            logger.debug("Aligning using Umeyama's method..." +
+                         (" (with scale correction)" if with_scale else ""))
+
+        if yaw_only:
+            logger.debug("Computing yaw only alignment...")
+
         if n == -1:
-            r_a, t_a, s = geometry.umeyama_alignment(
-                self.positions_xyz.T, traj_ref.positions_xyz.T, with_scale
-            )
+            r_a, t_a, s = geometry.umeyama_alignment(self.positions_xyz.T,
+                                                     traj_ref.positions_xyz.T,
+                                                     with_scale, yaw_only)
         else:
             r_a, t_a, s = geometry.umeyama_alignment(
-                self.positions_xyz[:n, :].T,
-                traj_ref.positions_xyz[:n, :].T,
-                with_scale,
-            )
+                self.positions_xyz[:n, :].T, traj_ref.positions_xyz[:n, :].T,
+                with_scale, yaw_only)
 
         if not correct_only_scale:
             logger.debug(

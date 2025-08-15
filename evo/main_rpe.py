@@ -49,6 +49,7 @@ def rpe(
     pairs_from_reference: bool = False,
     align: bool = False,
     correct_scale: bool = False,
+    yaw_only: bool = False,
     n_to_align: int = -1,
     align_origin: bool = False,
     ref_name: str = "reference",
@@ -64,7 +65,7 @@ def rpe(
     if align or correct_scale:
         logger.debug(SEP)
         alignment_transformation = lie_algebra.sim3(
-            *traj_est.align(traj_ref, correct_scale, only_scale, n=n_to_align)
+            *traj_est.align(traj_ref, correct_scale, only_scale, n=n_to_align, yaw_only=yaw_only)
         )
     if align_origin:
         logger.debug(SEP)
@@ -212,6 +213,7 @@ def run(args: argparse.Namespace) -> None:
         pairs_from_reference=args.pairs_from_reference,
         align=args.align,
         correct_scale=args.correct_scale,
+        yaw_only=args.yaw_only,
         n_to_align=args.n_to_align,
         align_origin=args.align_origin,
         ref_name=ref_name,

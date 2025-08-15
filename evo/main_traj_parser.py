@@ -35,10 +35,12 @@ def parser() -> argparse.ArgumentParser:
         action="store_true",
     )
     algo_opts.add_argument(
-        "--transform_left",
-        help="path to a file with a transformation"
-        " to apply to the trajectories (left multiplicative)",
+        "--yaw_only", help="align yaw (z-axis) only",
+        action="store_true"
     )
+    algo_opts.add_argument(
+        "--transform_left", help="path to a file with a transformation"
+        " to apply to the trajectories (left multiplicative)")
     algo_opts.add_argument(
         "--transform_right",
         help="path to a file with a transformation"
