@@ -433,6 +433,7 @@ def traj(
     label: str = "",
     alpha: float = 1.0,
     plot_start_end_markers: bool = False,
+    linewidth: float = 1.0
 ) -> None:
     """
     plot a path/trajectory based on xyz coordinates into an axis
@@ -451,9 +452,9 @@ def traj(
     y = traj.positions_xyz[:, y_idx]
     if plot_mode == PlotMode.xyz:
         z = traj.positions_xyz[:, z_idx]
-        ax.plot(x, y, z, style, color=color, label=label, alpha=alpha)
+        ax.plot(x, y, z, style, color=color, label=label, alpha=alpha, linewidth=linewidth)
     else:
-        ax.plot(x, y, style, color=color, label=label, alpha=alpha)
+        ax.plot(x, y, style, color=color, label=label, alpha=alpha, linewidth=linewidth)
     if SETTINGS.plot_xyz_realistic:
         set_aspect_equal(ax)
     if label and SETTINGS.plot_show_legend:
